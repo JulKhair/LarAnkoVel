@@ -1,0 +1,62 @@
+
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800">
+            Placeholder
+        </h2>
+    </x-slot>
+
+    <div class="p-6">
+
+        <h1 class="text-2xl font-bold mb-4">
+            Placeholder
+        </h1>
+
+        <form action="{{ route('placeholders.store') }}" method="POST">
+            @csrf
+
+            <div class="mb-4">
+                <label>Placeholder</label>
+                <input type="text" name="name"
+                       value="{{ old('name') }}"
+                       class="border rounded w-full p-2">
+
+                @error('name')
+                    <p class="text-red-500">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="mb-4">
+                <label>Placeholder</label>
+                <input type="email" name="email"
+                       value="{{ old('email') }}"
+                       class="border rounded w-full p-2">
+
+                @error('email')
+                    <p class="text-red-500">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="mb-4">
+                <label>Placeholder</label>
+                <input type="text" name="course"
+                       value="{{ old('course') }}"
+                       class="border rounded w-full p-2">
+
+                @error('course')
+                    <p class="text-red-500">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <button type="submit"
+                    class="bg-blue-500 text-white px-4 py-2 rounded">
+                Placeholder
+            </button>
+
+            <a href="{{ route('placeholders.index') }}">
+                Placeholder
+            </a>
+        </form>
+
+    </div>
+</x-app-layout>
